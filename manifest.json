@@ -1,0 +1,27 @@
+{
+  "name": "ماشین‌حساب سه‌بعدی",
+  "short_name": "ماشین‌حساب",
+  "description": "ماشین‌حساب سه‌بعدی با طراحی مدرن",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0f1a",
+  "theme_color": "#1e293b",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231e293b'/%3E%3Crect x='36' y='36' width='120' height='40' rx='8' fill='%230f172a'/%3E%3Cg fill='%2393c5fd'%3E%3Crect x='36' y='92' width='32' height='32' rx='6'/%3E%3Crect x='80' y='92' width='32' height='32' rx='6'/%3E%3Crect x='124' y='92' width='32' height='32' rx='6'/%3E%3Crect x='36' y='132' width='32' height='32' rx='6'/%3E%3Crect x='80' y='132' width='32' height='32' rx='6'/%3E%3Crect x='124' y='132' width='32' height='32' rx='6'/%3E%3C/g%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%231e293b'/%3E%3Crect x='96' y='96' width='320' height='108' rx='20' fill='%230f172a'/%3E%3Cg fill='%2393c5fd'%3E%3Crect x='96' y='246' width='86' height='86' rx='16'/%3E%3Crect x='213' y='246' width='86' height='86' rx='16'/%3E%3Crect x='330' y='246' width='86' height='86' rx='16'/%3E%3Crect x='96' y='350' width='86' height='86' rx='16'/%3E%3Crect x='213' y='350' width='86' height='86' rx='16'/%3E%3Crect x='330' y='350' width='86' height='86' rx='16'/%3E%3C/g%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
