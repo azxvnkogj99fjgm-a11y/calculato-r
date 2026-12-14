@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1e293b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ماشین‌حساب">
+<title>ماشین‌حساب</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231e293b'/%3E%3Crect x='36' y='36' width='120' height='40' rx='8' fill='%230f172a'/%3E%3Cg fill='%2393c5fd'%3E%3Crect x='36' y='92' width='32' height='32' rx='6'/%3E%3Crect x='80' y='92' width='32' height='32' rx='6'/%3E%3Crect x='124' y='92' width='32' height='32' rx='6'/%3E%3Crect x='36' y='132' width='32' height='32' rx='6'/%3E%3Crect x='80' y='132' width='32' height='32' rx='6'/%3E%3Crect x='124' y='132' width='32' height='32' rx='6'/%3E%3C/g%3E%3C/svg%3E">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 20%, #1e293b, #0a0f1a 70%);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    padding: max(16px, env(safe-area-inset-top))
+             max(16px, env(safe-area-inset-right))
+             max(16px, env(safe-area-inset-bottom))
+             max(16px, env(safe-area-inset-left));
+    perspective: 1200px;
+    user-select: none;
+  }
+
+  .calculator {
+    width: 100%;
+    max-width: 360px;
+    background: linear-gradient(145deg, #273549, #151f2e);
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.65),
+      0 10px 20px rgba(0, 0, 0, 0.5),
+      inset 0 2px 4px rgba(255, 255, 255, 0.12),
+      inset 0 -4px 8px rgba(0, 0, 0, 0.55);
+    transform: rotateX(6deg) rotateY(-4deg);
+    transform-style: preserve-3d;
+    transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .calculator:hover {
+      transform: rotateX(2deg) rotateY(-1deg) translateY(-4px);
+    }
+  }
+
+  @media (max-width: 420px) {
+    .calculator { transform: none; }
+  }
+
+  .display {
+    background: linear-gradient(160deg, #0b1220, #060a12);
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 18px;
+    text-align: left;
+    direction: ltr;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-shadow:
+      inset 0 4px 10px rgba(0, 0, 0, 0.8),
+      inset 0 -2px 6px rgba(255, 255, 255, 0.06),
+      0 2px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .history {
+    color: #4b6a8a;
+    font-size: 14px;
+    min-height: 18px;
+    word-break: break-all;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  }
+
+  .current {
+    color: #e2f0ff;
+    font-size: 36px;
+    font-weight: 600;
+    word-break: break-all;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 12px rgba(96, 165, 250, 0.35);
+    transition: transform .15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .current.flash { transform: scale(1.06); }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  button {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 14px;
+    padding: 18px 0;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(145deg, #3a4c64, #253548);
+    color: #f1f5f9;
+    user-select: none;
+    touch-action: manipulation;
+    box-shadow:
+      0 5px 0 #16202e,
+      0 8px 14px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.25),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+    transform: translateY(0) scale(1);
+    transition:
+      transform .16s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow .16s cubic-bezier(0.22, 1, 0.36, 1),
+      background .25s ease;
+    will-change: transform;
+  }
+
+  @media (hover: hover) {
+    button:hover { background: linear-gradient(145deg, #45597a, #2c3f57); }
+  }
+
+  button:active, button.pressed {
+    transform: translateY(4px) scale(0.97);
+    box-shadow:
+      0 1px 0 #16202e,
+      0 2px 6px rgba(0, 0, 0, 0.55),
+      inset 0 2px 4px rgba(0, 0, 0, 0.5),
+      inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+    transition: transform .05s ease-out, box-shadow .05s ease-out;
+  }
+
+  button .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(0);
+    animation: ripple-anim .5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  @keyframes ripple-anim {
+    to { transform: scale(3.5); opacity: 0; }
+  }
+
+  button.func {
+    background: linear-gradient(145deg, #4a5f7a, #2f435c);
+    color: rgba(147, 197, 253, 0.9);
+  }
+  @media (hover: hover) {
+    button.func:hover { background: linear-gradient(145deg, #566d8c, #3a4f6b); }
+  }
+
+  button.op {
+    background: linear-gradient(145deg, rgba(147, 197, 253, 0.75), rgba(96, 165, 250, 0.55));
+    color: #fff;
+    box-shadow:
+      0 5px 0 rgba(59, 130, 246, 0.45),
+      0 8px 14px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+  }
+  @media (hover: hover) {
+    button.op:hover {
+      background: linear-gradient(145deg, rgba(147, 197, 253, 0.9), rgba(96, 165, 250, 0.7));
+    }
+  }
+  button.op:active, button.op.pressed {
+    box-shadow:
+      0 1px 0 rgba(59, 130, 246, 0.45),
+      0 2px 6px rgba(0, 0, 0, 0.55),
+      inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  button.equals {
+    background: linear-gradient(145deg, #34d399, #059669);
+    color: #fff;
+    grid-column: span 2;
+    box-shadow:
+      0 5px 0 #04664a,
+      0 8px 14px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  }
+  @media (hover: hover) {
+    button.equals:hover { background: linear-gradient(145deg, #4ade80, #10b981); }
+  }
+  button.equals:active, button.equals.pressed {
+    box-shadow:
+      0 1px 0 #04664a,
+      0 2px 6px rgba(0, 0, 0, 0.55),
+      inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  #installBtn {
+    position: fixed;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(145deg, #34d399, #059669);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.5);
+    display: none;
+    z-index: 100;
+    font-family: inherit;
+  }
+  #installBtn.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <div class="display">
+    <div class="history" id="history"></div>
+    <div class="current" id="current">0</div>
+  </div>
+
+  <div class="buttons">
+    <button class="op" data-op="/">÷</button>
+    <button class="func" data-action="clear">C</button>
+    <button class="func" data-action="backspace">⌫</button>
+    <button class="func" data-action="percent">%</button>
+
+    <button class="op" data-op="*">×</button>
+    <button data-num="7">7</button>
+    <button data-num="8">8</button>
+    <button data-num="9">9</button>
+
+    <button class="op" data-op="-">−</button>
+    <button data-num="4">4</button>
+    <button data-num="5">5</button>
+    <button data-num="6">6</button>
+
+    <button class="op" data-op="+">+</button>
+    <button data-num="1">1</button>
+    <button data-num="2">2</button>
+    <button data-num="3">3</button>
+
+    <button class="equals" data-action="equals">=</button>
+    <button data-num="0">0</button>
+    <button data-num=".">.</button>
+  </div>
+</div>
+
+<button id="installBtn">📲 نصب برنامه</button>
+
+<script>
+  const currentEl = document.getElementById('current');
+  const historyEl = document.getElementById('history');
+
+  let current = '0';
+  let previous = null;
+  let operator = null;
+  let shouldResetScreen = false;
+
+  function updateDisplay() {
+    currentEl.textContent = current;
+    historyEl.textContent = previous !== null && operator
+      ? `${previous} ${opSymbol(operator)}`
+      : '';
+  }
+
+  function flashNumber() {
+    currentEl.classList.remove('flash');
+    void currentEl.offsetWidth;
+    currentEl.classList.add('flash');
+  }
+
+  function opSymbol(op) {
+    return { '+': '+', '-': '−', '*': '×', '/': '÷' }[op] || op;
+  }
+
+  function inputNumber(num) {
+    if (shouldResetScreen) { current = '0'; shouldResetScreen = false; }
+    if (num === '.' && current.includes('.')) return;
+    if (current === '0' && num !== '.') current = num;
+    else current += num;
+    updateDisplay();
+    flashNumber();
+  }
+
+  function chooseOperator(op) {
+    if (operator && !shouldResetScreen) compute();
+    previous = current;
+    operator = op;
+    shouldResetScreen = true;
+    updateDisplay();
+  }
+
+  function compute() {
+    if (operator === null || previous === null) return;
+    const a = parseFloat(previous);
+    const b = parseFloat(current);
+    let result;
+
+    switch (operator) {
+      case '+': result = a + b; break;
+      case '-': result = a - b; break;
+      case '*': result = a * b; break;
+      case '/':
+        if (b === 0) { result = 'خطا'; break; }
+        result = a / b; break;
+    }
+
+    if (typeof result === 'number') {
+      result = Math.round(result * 1e10) / 1e10;
+    }
+
+    current = String(result);
+    operator = null;
+    previous = null;
+    shouldResetScreen = true;
+    updateDisplay();
+    flashNumber();
+  }
+
+  function clearAll() {
+    current = '0'; previous = null; operator = null;
+    shouldResetScreen = false; updateDisplay();
+  }
+
+  function backspace() {
+    if (shouldResetScreen) return;
+    current = current.length > 1 ? current.slice(0, -1) : '0';
+    updateDisplay();
+  }
+
+  function percent() {
+    const val = parseFloat(current);
+    if (isNaN(val)) return;
+    current = String(val / 100);
+    updateDisplay();
+    flashNumber();
+  }
+
+  function createRipple(btn, event) {
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+
+    let x, y;
+    if (event && event.clientX) {
+      x = event.clientX - rect.left - size / 2;
+      y = event.clientY - rect.top - size / 2;
+    } else {
+      x = rect.width / 2 - size / 2;
+      y = rect.height / 2 - size / 2;
+    }
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 550);
+  }
+
+  function handleButton(btn, event) {
+    const num = btn.dataset.num;
+    const op = btn.dataset.op;
+    const action = btn.dataset.action;
+
+    if (num !== undefined) inputNumber(num);
+    else if (op !== undefined) chooseOperator(op);
+    else if (action === 'clear') clearAll();
+    else if (action === 'backspace') backspace();
+    else if (action === 'percent') percent();
+    else if (action === 'equals') compute();
+
+    if (navigator.vibrate) navigator.vibrate(10);
+    createRipple(btn, event);
+  }
+
+  document.querySelectorAll('button[data-num], button[data-op], button[data-action]').forEach(btn => {
+    btn.addEventListener('pointerdown', () => btn.classList.add('pressed'));
+    btn.addEventListener('pointerup', e => {
+      btn.classList.remove('pressed');
+      handleButton(btn, e);
+    });
+    btn.addEventListener('pointerleave', () => btn.classList.remove('pressed'));
+    btn.addEventListener('pointercancel', () => btn.classList.remove('pressed'));
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key >= '0' && e.key <= '9') inputNumber(e.key);
+    else if (e.key === '.') inputNumber('.');
+    else if (['+', '-', '*', '/'].includes(e.key)) chooseOperator(e.key);
+    else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); compute(); }
+    else if (e.key === 'Backspace') backspace();
+    else if (e.key === 'Escape') clearAll();
+    else if (e.key === '%') percent();
+  });
+
+  updateDisplay();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(err => console.error('خطا:', err));
+    });
+  }
+
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.add('show');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.classList.remove('show');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installBtn.classList.remove('show');
+  });
+</script>
+</body>
+  </html>
